@@ -1,0 +1,6 @@
+flask
+ollama
+flask-sqlalchemy
+psycopg2-binary
+werkzeug
+gunicorn

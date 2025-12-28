@@ -1,0 +1,33 @@
+Directory Structure
+
+python_server/: This directory contains the backend application.
+
+    server.py: A lightweight web server built using the Flask framework. It exposes a single API endpoint to handle chat requests.
+
+    requirements.txt: Defines the Python dependencies, which are flask (the web framework) and ollama (the client library for interacting with the Ollama service).
+
+android_client/: This directory holds the native Android application.
+
+    app/src/main/java/com/example/ollamachat/MainActivity.java: The core of the Android app.
+    It manages the user interface (UI), handles user input, and contains the networking logic to communicate with the Python server.
+
+    app/build.gradle: The build configuration file for the app. Key dependencies, such as the OkHttp library for networking, are declared here.
+
+    app/src/main/res/: Contains all Android resources, such as UI layouts (.xml files), strings, and images.
+
+Component Interaction: The communication between the Android client and the Python server follows a simple client-server model:
+
+    User Input: The user types a message into the text field in the Android app and taps the "Send" button.
+
+    HTTP Request: The MainActivity in the Android app captures the text and creates a JSON object (e.g., {"message": "Hello, how are you?"}). It then uses the OkHttp library to send this data as an HTTP POST request to the Python server. The target URL is hardcoded in the app to a local network address (http://192.168.1.12:5000/chat).
+
+    Server-Side Processing: The Flask server, defined in server.py, listens for requests on the /chat endpoint. Upon receiving a request, it extracts the user's message from the JSON payload.
+
+    Ollama Integration: The server then uses the ollama.chat() function from the official ollama Python library to forward the message to the gemma:2b model.
+
+    Model Response: The Ollama service processes the input and returns the generated response to the Flask server.
+
+    HTTP Response: The Flask server takes the model's reply, packages it into a JSON object (e.g., {"reply": "I am doing well, thank you!"}), and sends it back to the Android client as the HTTP response.
+    
+    Display Response: The Android app receives the server's response, parses the JSON to extract the reply text, and updates the UI to display the message from the AI model.
+    

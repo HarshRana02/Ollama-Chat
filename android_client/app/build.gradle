@@ -1,0 +1,47 @@
+// Cofigures the app module and dependencies
+
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.example.ollamachat'
+    compileSdk 34
+
+    defaultConfig {
+        buildConfigField "String", "SIGNUP_API", "\"${SIGNUP_API}\""
+        buildConfigField "String", "LOGIN_API", "\"${LOGIN_API}\""
+        buildConfigField "String", "CHAT_API", "\"${CHAT_API}\""
+
+        applicationId "com.example.ollamachat"
+        minSdk 21
+        targetSdk 29
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    
+    // Networking library
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+
+}
